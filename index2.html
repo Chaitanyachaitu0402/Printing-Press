@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nagalaxmi Printing Press – Premium Printing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nagalaxmi Printing Press – premium, high-impact printing services with bold color, fast turnaround, and flawless finishes." />
+<link rel="stylesheet" href="./style.css">
+</head>
+
+<style>
+      /* ---------- CSS RESET (lightweight) ---------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body, h1, h2, h3, h4, p, ul {
+      margin: 0;
+      padding: 0;
+    }
+    ul {
+      list-style: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    button {
+      font: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* ---------- THEME & GLOBALS ---------- */
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --bg-soft: #151a30;
+      --accent-1: #ff2e92;
+      --accent-2: #46f0ff;
+      --accent-3: #f5ff3b;
+      --text-main: #f5f5f7;
+      --text-muted: #a0a4c0;
+      --border-soft: rgba(255,255,255,0.08);
+      --radius-lg: 1.5rem;
+      --radius-md: 1rem;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
+      --transition-fast: 180ms ease-out;
+      --transition-med: 260ms ease;
+      --nav-height: 72px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #151a30 0, #050816 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    main {
+      padding-inline: min(6vw, 4rem);
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding-inline: 1.5rem;
+      }
+    }
+
+    .max-width {
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    /* ---------- HEADER & NAV ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 8, 22, 0.94),
+        rgba(5, 8, 22, 0.86),
+        transparent
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(5, 8, 22, 0.98);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-inner {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: min(6vw, 4rem);
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: conic-gradient(from 180deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      box-shadow: 0 0 20px rgba(255, 46, 146, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35), transparent 55%);
+      mix-blend-mode: screen;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.3rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      transition: width 180ms ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at top left, rgba(70, 240, 255, 0.2), rgba(255, 46, 146, 0.18));
+      box-shadow: 0 0 20px rgba(70, 240, 255, 0.3);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .nav-cta span:last-child {
+      font-size: 1.1rem;
+      transform: translateY(1px);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 30px rgba(255, 46, 146, 0.7);
+      background: radial-gradient(circle at bottom right, rgba(245, 255, 59, 0.25), rgba(255, 46, 146, 0.2));
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .nav-toggle-line {
+      position: relative;
+      width: 1.2rem;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 999px;
+      transition: background var(--transition-fast);
+    }
+
+    .nav-toggle-line::before,
+    .nav-toggle-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: inherit;
+      border-radius: inherit;
+      transition: transform var(--transition-fast), top var(--transition-fast), bottom var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .nav-toggle-line::before {
+      top: -6px;
+    }
+
+    .nav-toggle-line::after {
+      bottom: -6px;
+    }
+
+    body.nav-open .nav-toggle-line {
+      background: transparent;
+    }
+
+    body.nav-open .nav-toggle-line::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    body.nav-open .nav-toggle-line::after {
+      bottom: 0;
+      transform: rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        inset: var(--nav-height) 1rem auto 1rem;
+        top: calc(var(--nav-height) + 0.8rem);
+        padding: 1.3rem 1.4rem;
+        border-radius: 1.2rem;
+        background: radial-gradient(circle at top, #151a30, #050816);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transform-origin: top right;
+        transform: scale(0.9) translateY(-12px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease-out, transform 160ms ease-out;
+      }
+
+      body.nav-open .nav-links {
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1) translateY(0);
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-cta {
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+      }
+    }
+
+    /* ---------- HERO ---------- */
+    #hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.68rem;
+      color: var(--accent-2);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 4vw + 1.2rem, 3.6rem);
+      line-height: 1.02;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .hero-title span.highlight-block {
+      display: inline-block;
+      padding: 0.1rem 0.5rem 0.2rem;
+      background: linear-gradient(120deg, rgba(255, 46, 146, 0.18), rgba(70, 240, 255, 0.16));
+      border-radius: 0.5rem;
+      box-decoration-break: clone;
+    }
+
+    .hero-title .neon {
+      display: inline-block;
+      background: linear-gradient(120deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 25px rgba(70, 240, 255, 0.5);
+      position: relative;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% { text-shadow: 0 0 22px rgba(70, 240, 255, 0.4); }
+      50% { text-shadow: 0 0 38px rgba(255, 46, 146, 0.9); }
+    }
+
+    .hero-title .neon {
+      animation: neonPulse 4s ease-in-out infinite;
+    }
+
+    .hero-body {
+      margin-bottom: 1.8rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      background: rgba(11, 16, 32, 0.9);
+    }
+
+    .hero-badge span {
+      margin-left: 0.35rem;
+      font-weight: 600;
+      color: var(--accent-3);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      position: relative;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #050816;
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-1));
+      box-shadow: 0 15px 34px rgba(255, 46, 146, 0.6);
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform var(--transition-med), box-shadow var(--transition-med);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.15), transparent 40%, transparent 60%, rgba(255,255,255,0.1));
+      transform: translateX(-100%);
+      transition: transform 400ms ease-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 20px 40px rgba(255, 46, 146, 0.9);
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(0);
+    }
+
+    .btn-ghost {
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(255, 255, 255, 0.32);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(5, 8, 22, 0.8);
+      transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-ghost span:last-child {
+      font-size: 1.1rem;
+    }
+
+    .btn-ghost:hover {
+      color: var(--accent-2);
+      border-style: solid;
+      border-color: rgba(70, 240, 255, 0.9);
+      transform: translateY(-1px);
+      background: rgba(11,16,32,0.95);
+    }
+
+    .hero-meta {
+      margin-left: 0.2rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: var(--accent-2);
+    }
+
+    /* Hero visual area */
+    .hero-visual {
+      position: relative;
+      padding: 1.6rem;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top, rgba(70, 240, 255, 0.12), rgba(5, 8, 22, 0.98));
+      border: 1px solid rgba(70, 240, 255, 0.2);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-md);
+      background: linear-gradient(140deg, rgba(11, 16, 32, 0.96), rgba(11, 16, 32, 0.9));
+      padding: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: conic-gradient(from 120deg, rgba(255, 46, 146, 0.2), transparent 20%, transparent 60%, rgba(70, 240, 255, 0.24));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease;
+    }
+
+    .hero-card:hover::before {
+      opacity: 1;
+    }
+
+    .hero-card h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-2);
+      margin-bottom: 0.3rem;
+      z-index: 1;
+    }
+
+    .hero-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      z-index: 1;
+    }
+
+    .hero-card-metric {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 0.4rem;
+      color: var(--accent-3);
+      z-index: 1;
+    }
+
+    .hero-card-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--text-muted);
+    }
+
+    .hero-floating-badge {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.4rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(5, 8, 22, 0.92);
+      color: var(--accent-1);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      animation: floatBadge 5s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-floating-badge span:last-child {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-1);
+      box-shadow: 0 0 12px rgba(255, 46, 146, 0.9);
+    }
+
+    /* ---------- SECTION SHARED STYLES ---------- */
+    section {
+      padding-block: 3.2rem;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.7rem;
+      color: var(--accent-2);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 30rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* ---------- SERVICES ---------- */
+    #services {
+      background: radial-gradient(circle at top right, rgba(255, 46, 146, 0.08), rgba(11, 16, 32, 1));
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      padding: 1.2rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(150deg, rgba(11, 16, 32, 0.96), rgba(5, 8, 22, 0.96));
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(245, 255, 59, 0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      border-color: rgba(70, 240, 255, 0.3);
+    }
+
+    .service-card:hover::after {
+      opacity: 1;
+    }
+
+    .service-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-3);
+    }
+
+    .service-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .service-metadata {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.7rem;
+    }
+
+    .service-chip {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 8, 22, 0.9);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-2);
+    }
+
+    /* ---------- PORTFOLIO ---------- */
+    #portfolio {
+      background: radial-gradient(circle at center, rgba(70, 240, 255, 0.04), rgba(5, 8, 22, 1));
+    }
+
+    .portfolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .pill-button {
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(5, 8, 22, 0.9);
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .pill-button.active,
+    .pill-button:hover {
+      background: radial-gradient(circle at top left, rgba(255, 46, 146, 0.4), rgba(5, 8, 22, 1));
+      border-color: rgba(255, 46, 146, 0.9);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .portfolio-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(11, 16, 32, 0.96), rgba(5, 8, 22, 1));
+      border: 1px solid var(--border-soft);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.8);
+      border-color: rgba(70, 240, 255, 0.38);
+    }
+
+    .portfolio-thumb {
+      position: relative;
+      padding-top: 70%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 46, 146, 0.7),
+        rgba(70, 240, 255, 0.7),
+        rgba(245, 255, 59, 0.7)
+      );
+      overflow: hidden;
+    }
+
+    .portfolio-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      background:
+        linear-gradient(120deg, rgba(0,0,0,0.35), transparent 40%, transparent 60%, rgba(0,0,0,0.6)),
+        repeating-linear-gradient(135deg, rgba(0,0,0,0.3) 0, rgba(0,0,0,0.3) 3px, transparent 3px, transparent 6px);
+      mix-blend-mode: multiply;
+    }
+
+    .portfolio-meta {
+      padding: 0.9rem 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .portfolio-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .portfolio-type {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .portfolio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.2rem;
+    }
+
+    .portfolio-tag {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(11, 16, 32, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--accent-2);
+    }
+
+    .portfolio-stat {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* ---------- PROCESS ---------- */
+    #process {
+      background: radial-gradient(circle at top left, rgba(245, 255, 59, 0.09), rgba(11, 16, 32, 1));
+    }
+
+    .process-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .process-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .process-steps {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    .process-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .process-step-indicator {
+      position: relative;
+      width: 44px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .process-step-indicator::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: -1.4rem;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, rgba(70, 240, 255, 0.8), transparent);
+      opacity: 0.3;
+    }
+
+    .process-step:last-child .process-step-indicator::before {
+      display: none;
+    }
+
+    .step-circle {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, var(--accent-2), var(--accent-1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #050816;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 0 20px rgba(70, 240, 255, 0.6);
+    }
+
+    .step-circle::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .process-content {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(150deg, rgba(11, 16, 32, 0.98), rgba(5, 8, 22, 1));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.7);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+
+    .process-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 1rem;
+      background: radial-gradient(circle at top, rgba(245, 255, 59, 0.28), rgba(70, 240, 255, 0.15));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .process-copy h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 0.2rem;
+    }
+
+    .process-copy p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .process-copy .meta {
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    /* Process summary / timeline card */
+    .process-summary {
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.3rem;
+      background: linear-gradient(145deg, rgba(5, 8, 22, 0.98), rgba(11, 16, 32, 1));
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 1.3rem;
+    }
+
+    .process-summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .process-summary-header h3 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .process-summary-header p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 16rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 0.3rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .timeline-row span:first-child {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-2);
+    }
+
+    .timeline-row span:last-child {
+      color: var(--accent-3);
+    }
+
+    .process-badge {
+      margin-top: 0.2rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--accent-1);
+    }
+
+    .process-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-1);
+      box-shadow: 0 0 12px rgba(255, 46, 146, 0.9);
+    }
+
+    /* ---------- CTA / ABOUT ---------- */
+    #about {
+      background: radial-gradient(circle at center, rgba(255, 46, 146, 0.06), rgba(5, 8, 22, 1));
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat-card {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(155deg, rgba(11, 16, 32, 0.96), rgba(5, 8, 22, 1));
+      text-align: left;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-3);
+    }
+
+    .stat-label {
+      margin-top: 0.2rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .testimonial-card {
+      padding: 1.1rem 1rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(145deg, rgba(11, 16, 32, 0.98), rgba(5, 8, 22, 1));
+      box-shadow: var(--shadow-soft);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::before {
+      content: "“";
+      position: absolute;
+      font-size: 4rem;
+      opacity: 0.08;
+      top: -1.3rem;
+      right: 1rem;
+    }
+
+    .testimonial-meta {
+      margin-top: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .testimonial-meta strong {
+      font-size: 0.8rem;
+    }
+
+    .testimonial-meta span {
+      font-size: 0.78rem;
+      color: var(--accent-2);
+    }
+
+    /* ---------- FINAL CTA ---------- */
+    #cta {
+      padding-bottom: 3.5rem;
+    }
+
+    .cta-band {
+      border-radius: 1.6rem;
+      padding: 1.5rem 1.4rem;
+      background: radial-gradient(circle at top left, rgba(255, 46, 146, 0.4), rgba(5, 8, 22, 1));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-band h2 {
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.2rem;
+    }
+
+    .cta-band p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .cta-inline-note {
+      font-size: 0.76rem;
+      color: var(--accent-3);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1rem min(6vw, 4rem) 1.6rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+    
+    footer span{
+        text-align: center;
+    }
+
+    footer a {
+      color: var(--accent-2);
+    }
+
+    /* ---------- REVEAL ANIMATIONS ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms ease-out, transform 700ms ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+</style>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Nagalaxmi Printing Press home">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <span class="brand-text">Nagalaxmi Printing Press</span>
+          <span class="brand-sub">Print • Color • Finish</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">Studio</a></li>
+          <li><button class="nav-cta" data-scroll-target="#cta">
+            <span>Request Quote</span>
+            <span>↗</span>
+          </button></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Toggle navigation menu">
+        <div class="nav-toggle-line"></div>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="max-width">
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="kicker">Premium Print • Zero Guesswork</p>
+          <h1 class="hero-title">
+            <span class="highlight-block">Print that hits</span>
+            <span class="neon">harder than the screen.</span>
+          </h1>
+          <p class="hero-body">
+            Nagalaxmi Printing Press turns your artwork into high-impact print –
+            neon-saturated posters, tactile business cards, and gallery-grade
+            large formats. Color-managed, proofed, and delivered without the
+            usual drama.
+          </p>
+
+          <div class="hero-badges">
+            <span class="hero-badge">Avg. turnaround <span>48 hrs</span></span>
+            <span class="hero-badge">Color consistency <span>ΔE &lt; 2</span></span>
+            <span class="hero-badge">Delivery coverage <span>Pan-India</span></span>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" data-scroll-target="#cta">
+              Start a Project
+            </button>
+            <button class="btn-ghost" data-scroll-target="#portfolio">
+              View real results <span>↓</span>
+            </button>
+          </div>
+          <p class="hero-meta">
+            <strong>Upload-ready in under 2 minutes.</strong> No account needed.
+          </p>
+        </div>
+
+        <aside class="hero-visual reveal" aria-label="Printing capabilities overview">
+          <div class="hero-floating-badge">
+            Live press check
+            <span></span>
+          </div>
+
+          <div class="hero-grid">
+            <article class="hero-card">
+              <h3>Large Format</h3>
+              <p>UV-resistant, ultra-crisp prints for walls, windows, and events.</p>
+              <div class="hero-card-metric">1440 dpi</div>
+              <div class="hero-card-label">Max resolution output</div>
+            </article>
+
+            <article class="hero-card">
+              <h3>Color Fidelity</h3>
+              <p>ICC-profiled devices calibrated every 48 hours.</p>
+              <div class="hero-card-metric">98%</div>
+              <div class="hero-card-label">Pantone coverage</div>
+            </article>
+
+            <article class="hero-card">
+              <h3>Finishing</h3>
+              <p>Soft-touch, gloss, emboss, die-cut – mix to match your brand.</p>
+              <div class="hero-card-metric">12+</div>
+              <div class="hero-card-label">Specialty finishes</div>
+            </article>
+
+            <article class="hero-card">
+              <h3>Turnaround</h3>
+              <p>Artwork in today, prints on your desk in as little as 24 hours.</p>
+              <div class="hero-card-metric">24–72h</div>
+              <div class="hero-card-label">Typical delivery window</div>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="max-width">
+        <div class="reveal">
+          <p class="section-label">Services</p>
+          <h2 class="section-title">Print systems built for bold brands.</h2>
+          <p class="section-subtitle">
+            From a one-off art print to nationwide campaign rollouts, we keep
+            the experience simple: clear pricing, guided file prep, and fanatical
+            color control.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="service-tag">01 • Posters &amp; Large Format</div>
+            <div class="service-name">Campaign posters &amp; street takeovers</div>
+            <p class="service-desc">
+              High-saturation output on thick stock with optional anti-graffiti
+              lamination for outdoor resilience.
+            </p>
+            <div class="service-metadata">
+              <span>Sizes up to A0 &amp; custom</span>
+              <span class="service-chip">Neon inks</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-tag">02 • Brand Collateral</div>
+            <div class="service-name">Business cards, stationery &amp; invites</div>
+            <p class="service-desc">
+              Tactile, premium stocks with soft-touch, foil, emboss, and edge-color
+              options that feel as good as they look.
+            </p>
+            <div class="service-metadata">
+              <span>Min. run: 50 pcs</span>
+              <span class="service-chip">Soft-touch</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-tag">03 • Art &amp; Photography</div>
+            <div class="service-name">Gallery-grade art prints</div>
+            <p class="service-desc">
+              Giclée-quality prints on archival papers with precise tonal gradation
+              and deep, rich blacks.
+            </p>
+            <div class="service-metadata">
+              <span>Fine-art &amp; photo papers</span>
+              <span class="service-chip">Archival</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-tag">04 • Packaging &amp; Labels</div>
+            <div class="service-name">Short-run packaging &amp; stickers</div>
+            <p class="service-desc">
+              Prototype-ready cartons, sleeves, and die-cut labels for launches
+              and limited drops.
+            </p>
+            <div class="service-metadata">
+              <span>Low MOQ, fast iteration</span>
+              <span class="service-chip">Die-cut</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="max-width">
+        <div class="portfolio-header reveal">
+          <div>
+            <p class="section-label">Selected work</p>
+            <h2 class="section-title">Print that refuses to disappear.</h2>
+            <p class="section-subtitle">
+              A few of the campaigns, brand systems, and art series we’ve helped
+              bring off-screen and into the real world.
+            </p>
+          </div>
+
+          <div class="portfolio-filter">
+            <button class="pill-button active" data-filter="all">All</button>
+            <button class="pill-button" data-filter="poster">Posters</button>
+            <button class="pill-button" data-filter="brand">Brand Collateral</button>
+            <button class="pill-button" data-filter="art">Art &amp; Photo</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-card reveal" data-category="poster">
+            <div class="portfolio-thumb" aria-hidden="true"></div>
+            <div class="portfolio-meta">
+              <div class="portfolio-type">Street posters • Music festival</div>
+              <div class="portfolio-title">Neon Noise 2025 – Citywide fly poster run</div>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Neon CMYK</span>
+                <span class="portfolio-tag">Weatherproof</span>
+              </div>
+              <div class="portfolio-stat">4,800 posters across 9 districts in 72 hours</div>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal" data-category="brand">
+            <div class="portfolio-thumb" aria-hidden="true"></div>
+            <div class="portfolio-meta">
+              <div class="portfolio-type">Brand collateral • Fintech</div>
+              <div class="portfolio-title">FluxCard – metallic edge business cards</div>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Soft-touch</span>
+                <span class="portfolio-tag">Foil edge</span>
+              </div>
+              <div class="portfolio-stat">3,000 cards / 4 regional offices, color-matched</div>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal" data-category="art">
+            <div class="portfolio-thumb" aria-hidden="true"></div>
+            <div class="portfolio-meta">
+              <div class="portfolio-type">Art prints • Photography</div>
+              <div class="portfolio-title">Chromatic Void – gallery series</div>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Giclée</span>
+                <span class="portfolio-tag">Archival</span>
+              </div>
+              <div class="portfolio-stat">Limited series of 60 numbered A2 prints</div>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal" data-category="poster">
+            <div class="portfolio-thumb" aria-hidden="true"></div>
+            <div class="portfolio-meta">
+              <div class="portfolio-type">Event signage • Tech conference</div>
+              <div class="portfolio-title">Signal//Shift – wayfinding &amp; stage graphics</div>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Large-format</span>
+                <span class="portfolio-tag">Matte finish</span>
+              </div>
+              <div class="portfolio-stat">100% venue coverage with reusable boards</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="max-width">
+        <div class="reveal">
+          <p class="section-label">Process</p>
+          <h2 class="section-title">From file to doorstep in four calm steps.</h2>
+          <p class="section-subtitle">
+            We designed our process so that you always know what’s happening to
+            your artwork – and exactly when to expect the finished piece.
+          </p>
+        </div>
+
+        <div class="process-layout">
+          <div class="process-steps">
+            <!-- Step 01 -->
+            <article class="process-step reveal">
+              <div class="process-step-indicator">
+                <div class="step-circle">1</div>
+              </div>
+              <div class="process-content">
+                <div class="process-icon" aria-hidden="true">
+                  <!-- Custom SVG: upload -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="grad-upload" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#46f0ff"/>
+                        <stop offset="100%" stop-color="#ff2e92"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M5 19h14a2 2 0 0 0 2-2v-4" fill="none" stroke="url(#grad-upload)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 3v11" fill="none" stroke="url(#grad-upload)" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M8.5 7.5 12 4l3.5 3.5" fill="none" stroke="url(#grad-upload)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 13v4a2 2 0 0 0 2 2" fill="none" stroke="url(#grad-upload)" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="process-copy">
+                  <h3>Upload &amp; preflight</h3>
+                  <p>
+                    Drag-and-drop your PDF, AI, or PSD. Our preflight checker
+                    quietly verifies resolution, bleed, and color space so you
+                    don’t have to guess.
+                  </p>
+                  <div class="meta">Auto-file checks in under 30 seconds.</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 02 -->
+            <article class="process-step reveal">
+              <div class="process-step-indicator">
+                <div class="step-circle">2</div>
+              </div>
+              <div class="process-content">
+                <div class="process-icon" aria-hidden="true">
+                  <!-- Custom SVG: proof -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="grad-proof" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f5ff3b"/>
+                        <stop offset="100%" stop-color="#46f0ff"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M4 5a2 2 0 0 1 2-2h6l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z" fill="none" stroke="url(#grad-proof)" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M12 3v4a2 2 0 0 0 2 2h4" fill="none" stroke="url(#grad-proof)" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="m8 14 2.2 2.2L16 10.5" fill="none" stroke="url(#grad-proof)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="process-copy">
+                  <h3>Digital proof &amp; approvals</h3>
+                  <p>
+                    You get a calibrated on-screen proof with clear crop marks
+                    and finishing notes. Approve as-is or request a tweak –
+                    everything is tracked in one thread.
+                  </p>
+                  <div class="meta">Most proofs approved within 1 review.</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 03 -->
+            <article class="process-step reveal">
+              <div class="process-step-indicator">
+                <div class="step-circle">3</div>
+              </div>
+              <div class="process-content">
+                <div class="process-icon" aria-hidden="true">
+                  <!-- Custom SVG: print -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="grad-print" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff2e92"/>
+                        <stop offset="100%" stop-color="#f5ff3b"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="6" y="3" width="12" height="6" rx="1" ry="1" fill="none" stroke="url(#grad-print)" stroke-width="1.6"/>
+                    <rect x="7" y="11" width="10" height="8" rx="1" ry="1" fill="none" stroke="url(#grad-print)" stroke-width="1.6"/>
+                    <path d="M4 10h16" fill="none" stroke="url(#grad-print)" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="17" cy="8" r="0.8" fill="#f5ff3b"/>
+                  </svg>
+                </div>
+                <div class="process-copy">
+                  <h3>Production &amp; finishing</h3>
+                  <p>
+                    Once approved, your job hits our calibrated presses. We track
+                    color drift, lamination, trimming and finishing with live
+                    press logs so every copy matches.
+                  </p>
+                  <div class="meta">Color-checked every 250 sheets.</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 04 -->
+            <article class="process-step reveal">
+              <div class="process-step-indicator">
+                <div class="step-circle">4</div>
+              </div>
+              <div class="process-content">
+                <div class="process-icon" aria-hidden="true">
+                  <!-- Custom SVG: delivery -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="grad-delivery" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#46f0ff"/>
+                        <stop offset="100%" stop-color="#ff2e92"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M3 7h10v10H3z" fill="none" stroke="url(#grad-delivery)" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M13 10h4l4 4v3h-8V10z" fill="none" stroke="url(#grad-delivery)" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="7" cy="18" r="1.4" fill="none" stroke="url(#grad-delivery)" stroke-width="1.4"/>
+                    <circle cx="17" cy="18" r="1.4" fill="none" stroke="url(#grad-delivery)" stroke-width="1.4"/>
+                    <path d="M5 9h4" fill="none" stroke="url(#grad-delivery)" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="process-copy">
+                  <h3>Packed &amp; delivered</h3>
+                  <p>
+                    Your prints are packed flat or rolled with edge protection,
+                    labelled by location, and handed off to trusted couriers with
+                    live tracking.
+                  </p>
+                  <div class="meta">Same-day dispatch options available.</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="process-summary reveal">
+            <div class="process-summary-header">
+              <div>
+                <h3>Zero-surprise timelines</h3>
+                <p>
+                  You’ll see a live ETA from upload to doorstep, with each stage
+                  timestamped and visible on a single status screen.
+                </p>
+              </div>
+              <div>
+                <div class="process-badge">
+                  <span class="process-badge-dot"></span>
+                  Typical end-to-end: 2–4 days
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline" aria-label="Typical project milestones">
+              <div class="timeline-row">
+                <span>T+0h</span>
+                <span>File upload &amp; preflight</span>
+              </div>
+              <div class="timeline-row">
+                <span>T+1h</span>
+                <span>Digital proof in your inbox</span>
+              </div>
+              <div class="timeline-row">
+                <span>T+12h</span>
+                <span>Press start (after approval)</span>
+              </div>
+              <div class="timeline-row">
+                <span>T+36–48h</span>
+                <span>Finishing &amp; packaging</span>
+              </div>
+              <div class="timeline-row">
+                <span>T+48–72h</span>
+                <span>Courier handoff &amp; delivery</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / STATS / TESTIMONIAL -->
+    <section id="about">
+      <div class="max-width">
+        <div class="about-grid">
+          <div class="reveal">
+            <p class="section-label">Studio</p>
+            <h2 class="section-title">A print shop that thinks like a product team.</h2>
+            <p class="section-subtitle">
+              We obsess over the boring parts so your print work feels effortless:
+              standardized templates, preflight automation, and proactive updates
+              that arrive before you have to ask.
+            </p>
+
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-value">12+</div>
+                <div class="stat-label">Years on press</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">220K+</div>
+                <div class="stat-label">Pieces printed</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">4.9★</div>
+                <div class="stat-label">Client rating</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="reveal">
+            <article class="testimonial-card">
+              Everything from file upload to final delivery felt designed – no
+              random emails, no “Where is this at?” anxiety. The posters looked
+              exactly like our Figma mockups, and they hit every venue on time.
+              <div class="testimonial-meta">
+                <div>
+                  <strong>Rhea Kapoor</strong><br />
+                  <span>Brand Lead, Echo Festival</span>
+                </div>
+                <div>
+                  <span>Campaign: 4 city rollout</span>
+                </div>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA / CONTACT -->
+    <section id="cta">
+      <div class="max-width">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Ready to get something on paper?</h2>
+            <p>
+              Send us your artwork or a rough idea. We’ll recommend stocks,
+              finishes, and a schedule – then ship a print run that feels
+              completely on-brand.
+            </p>
+          </div>
+
+          <div class="cta-actions">
+            <button class="btn-primary">
+              Upload files (PDF / AI / PSD)
+            </button>
+            <button class="btn-ghost">
+              Email the studio
+            </button>
+            <div class="cta-inline-note">
+              Avg. first response under 1 hour.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="copyright">© <span id="year"></span> Nagalaxmi Printing Press. All rights reserved.</span>
+  </footer>
+
+  <script>
+    // ---------- UTIL: Smooth scroll for buttons with data-scroll-target ----------
+    function smoothScrollTo(selector) {
+      var target = document.querySelector(selector);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll("[data-scroll-target]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var target = el.getAttribute("data-scroll-target");
+        smoothScrollTo(target);
+      });
+    });
+
+    // ---------- NAV: Mobile toggle ----------
+    var navToggle = document.querySelector(".nav-toggle");
+    navToggle.addEventListener("click", function () {
+      document.body.classList.toggle("nav-open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        document.body.classList.remove("nav-open");
+      });
+    });
+
+    // ---------- HEADER: shrink on scroll ----------
+    var header = document.querySelector(".site-header");
+    function updateHeaderOnScroll() {
+      if (window.scrollY > 16) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }
+    window.addEventListener("scroll", updateHeaderOnScroll);
+    updateHeaderOnScroll();
+
+    // ---------- PORTFOLIO FILTER (simple client-side filter) ----------
+    var filterButtons = document.querySelectorAll(".pill-button");
+    var portfolioCards = document.querySelectorAll(".portfolio-card");
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.getAttribute("data-filter");
+        filterButtons.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+
+        portfolioCards.forEach(function (card) {
+          var category = card.getAttribute("data-category");
+          if (filter === "all" || category === filter) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // ---------- REVEAL ON SCROLL ----------
+    var revealEls = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    } else {
+      // Fallback: reveal all if IntersectionObserver not supported
+      revealEls.forEach(function (el) {
+        el.classList.add("visible");
+      });
+    }
+
+    // ---------- Footer year ----------
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
