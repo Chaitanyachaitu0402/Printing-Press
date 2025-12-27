@@ -18,23 +18,7 @@
     <link rel="stylesheet" href="./style.css" />
     <script src="https://kit.fontawesome.com/daf19f7c34.js" crossorigin="anonymous"></script>
 
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="%PUBLIC_URL%/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="%PUBLIC_URL%/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="%PUBLIC_URL%/favicon-16x16.png"
-    />
+    
   </head>
   <body>
 
@@ -930,66 +914,6 @@
 
 
 
-<div class="page">
-  <div class="card">
-    <h2>Join Agape Medical's™ Franchise</h2>
-
-    <div class="form-grid">
-      <div>
-        <label>First Name</label>
-        <input type="text" id="firstName" placeholder="Enter first name" required />
-      </div>
-
-      <div>
-        <label>Last Name</label>
-        <input type="text" id="lastName" placeholder="Enter last name" required />
-      </div>
-
-      <div>
-        <label>Email ID</label>
-        <input type="email" id="email" placeholder="Enter email" />
-      </div>
-
-      <div>
-        <label>Mobile Number</label>
-        <input type="tel" id="mobile" placeholder="Enter mobile number" required />
-      </div>
-
-      <div>
-        <label>Are you a Pharmacist?</label>
-        <div class="radio-group">
-          <label><input type="radio" name="pharmacist" value="Yes" required></label>
-          <p>Yes</p>
-          <label><input type="radio" name="pharmacist" value="No" required></label>
-          <p>No</p>
-        </div>
-      </div>
-
-      <div>
-        <label>Pin Code</label>
-        <input type="text" id="pincode" placeholder="Enter pincode" required />
-      </div>
-
-      <div>
-        <label>Shop Measurement (in feet)</label>
-        <input type="text" id="measurement" placeholder="Eg: 10 x 20" required />
-      </div>
-
-      <div>
-        <label>How soon do you want to open your store?</label>
-        <input type="text" id="openingTime" placeholder="Eg: Within 3 months" required />
-      </div>
-
-      <div>
-        <label>Location (City / Mandal)</label>
-        <input type="text" id="location" placeholder="Enter city or mandal" required />
-      </div>
-    </div>
-
-    <button onclick="sendToWhatsApp()">Send</button>
-  </div>
-</div>
-
 
         
 
@@ -1212,54 +1136,6 @@
 
         quickForm.reset();
       });
-
-      function sendToWhatsApp() {
-  const firstName = document.getElementById("firstName").value.trim();
-  const lastName = document.getElementById("lastName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const mobile = document.getElementById("mobile").value.trim();
-  const pincode = document.getElementById("pincode").value.trim();
-  const measurement = document.getElementById("measurement").value.trim();
-  const openingTime = document.getElementById("openingTime").value.trim();
-  const location = document.getElementById("location").value.trim();
-
-  const pharmacist = document.querySelector('input[name="pharmacist"]:checked');
-
-  // 🔴 VALIDATION CHECK
-  if (
-    firstName === "" ||
-    lastName === "" ||
-    email === "" ||
-    mobile === "" ||
-    pincode === "" ||
-    measurement === "" ||
-    openingTime === "" ||
-    location === "" ||
-    !pharmacist
-  ) {
-    alert("⚠️ Please fill all details properly.");
-    return; // STOP execution
-  }
-
-  const message = `Hi AGAPE Medical Team, i want to Register New Franchise. Here are my details:
-
- Name: ${firstName} ${lastName}
- Pharmacist: ${pharmacist.value}
- Email: ${email}
- Mobile: ${mobile}
- Pincode: ${pincode}
- Shop Size: ${measurement}
- Opening Time: ${openingTime}
- Location: ${location}
-`;
-
-  const phone = "7997554433";
-  const url = `https://wa.me/91${phone}?text=${encodeURIComponent(message)}`;
-
-  window.open(url, "_blank");
-}
-
-
     </script>
   </body>
 </html>
